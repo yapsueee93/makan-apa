@@ -205,7 +205,7 @@ $('formSlot').onsubmit=e=>{e.preventDefault();const name=$('fN').value.trim();if
 $('undoBtn').onclick=()=>{if(lastUndo)lastUndo();lastUndo=null;$('toast').style.display='none'};
 
 function stickers(el,n,seed,min,max){let r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;let h='';
-  for(let i=0;i<n;i++){const z=Math.round(min+rnd()*(max-min));h+=`<img src="dogs/d${1+i%9}.webp" alt="" style="left:calc(${(rnd()*100).toFixed(1)}% - ${z/2}px);top:calc(${(rnd()*100).toFixed(1)}% - ${z/2}px);width:${z}px;height:${z}px;transform:rotate(${Math.round(rnd()*40-20)}deg)">`}
+  for(let i=0;i<n;i++){const z=Math.round(min+rnd()*(max-min));h+=`<img src="d${1+i%9}.webp" alt="" style="left:calc(${(rnd()*100).toFixed(1)}% - ${z/2}px);top:calc(${(rnd()*100).toFixed(1)}% - ${z/2}px);width:${z}px;height:${z}px;transform:rotate(${Math.round(rnd()*40-20)}deg)">`}
   el.innerHTML=h}
 function fillStickers(){const H=document.body.scrollHeight;stickers($('pageStk'),Math.min(160,Math.round(H/20)),7,54,82);stickers($('topStk'),16,3,52,76)}
 fillStickers();const stkRO=new ResizeObserver(()=>{clearTimeout(stkRO.t);stkRO.t=setTimeout(fillStickers,300)});stkRO.observe(document.querySelector('main'));
